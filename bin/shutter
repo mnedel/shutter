@@ -587,7 +587,7 @@ sub STARTUP {
 
 	#UPDATE WINDOW LIST (signal is connected when GUI is loaded)
 	
-		$x11_supported = 1;
+	$x11_supported = 1;
 
 	if (Shutter::Screenshot::Wayland::is_wayland_session()) {
 		$x11_supported = 0;
@@ -3221,7 +3221,7 @@ sub STARTUP {
 			$selfcapture = TRUE if $xid == $window->get_window->get_xid;
 		}
 
-				#Wayland: a screenshot that is taken without the desktop's own UI
+		#Wayland: a screenshot that is taken without the desktop's own UI
 		#needs a permission. The desktop only asks for it while Shutter
 		#is the focused application, so ask before the window is hidden.
 		if (  !$x11_supported
@@ -3285,7 +3285,7 @@ sub STARTUP {
 			my $scd_text;
 			if ($data eq "menu" || $data eq "tray_menu") {
 				$scd_text = $d->get("Please activate the menu you want to capture");
-								if (($ENV{GDK_SCALE} // 1) > 1) {
+				if (($ENV{GDK_SCALE} // 1) > 1) {
 					my $sd = Shutter::App::SimpleDialogs->new;
 					$sd->dlg_info_message("Capturing a cascading menu is known to be broken with HiDPI.\nPlease unset GDK_SCALE variable and restart Shutter.\nPlease follow https://github.com/shutter-project/shutter/issues/326 and send us the patch\nWill attempt capturing it anyway...", undef, 'gtk-ok');
 				}
@@ -5319,7 +5319,7 @@ sub STARTUP {
 			if ($icon) {
 				my ($iw, $ih) = $shf->icon_size('menu');
 				eval {
-										#themed icons have names, others (e.g. snaps) point to a file
+					#themed icons have names, others (e.g. snaps) point to a file
 					my $icon_info = $icon->can('get_names') ? $sc->get_theme->choose_icon($icon->get_names, $ih, []) : $sc->get_theme->lookup_by_gicon($icon, $ih, []);
 					$icon_pixbuf = $icon_info->load_icon if $icon_info;
 				};
@@ -6263,7 +6263,7 @@ sub STARTUP {
 		return TRUE;
 	}
 
-		#capture mode (xdg-desktop-portal target) of a screenshot action on Wayland
+	#capture mode (xdg-desktop-portal target) of a screenshot action on Wayland
 	sub fct_wayland_target {
 		my $data = shift;
 
@@ -6414,7 +6414,7 @@ sub STARTUP {
 				my $monitor = ($data =~ /^shutter_monitor_direct(\d+)/) ? $1 : undef;
 				$data = "full" if defined $monitor;
 
-								# For some period of time desktops won't support non-interactive targets, we need to deal with it.
+				# For some period of time desktops won't support non-interactive targets, we need to deal with it.
 				# For the target chosen by user check if it is supported non-interactively.
 				# If unsupported, fall back to an interactive call which makes use of the
 				# DE's interactive tool.
@@ -9197,7 +9197,7 @@ sub STARTUP {
 				my $icon_pixbuf = undef;
 				my ($iw, $ih) = $shf->icon_size('menu');
 				eval {
-										#themed icons have names, others (e.g. snaps) point to a file
+					#themed icons have names, others (e.g. snaps) point to a file
 					my $icon_info = $icon->can('get_names') ? $sc->get_theme->choose_icon($icon->get_names, $ih, []) : $sc->get_theme->lookup_by_gicon($icon, $ih, []);
 					$icon_pixbuf = $icon_info->load_icon if $icon_info;
 				};

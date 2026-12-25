@@ -41,6 +41,11 @@ do
 		LOCALE=$(basename "$POFILE" .po)
 		MOFILE=$(basename "$POFOLDER").mo
 		mkdir -p "$MOPATH/$LOCALE/LC_MESSAGES"
-		compile "$POFILE" "$MOPATH/$LOCALE/LC_MESSAGES/$MOFILE"
+		# a broken catalog must not prevent the other translations from being built
+		if ! compile "$POFILE" "$MOPATH/$LOCALE/LC_MESSAGES/$MOFILE"
+		then
+			echo "WARNING: could not compile $POFILE, skipping" >&2
+			rm -f "$MOPATH/$LOCALE/LC_MESSAGES/$MOFILE"
+		fi
 	done
 done
