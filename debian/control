@@ -1,0 +1,67 @@
+Source: shutter
+Section: graphics
+Priority: optional
+Maintainer: mnedel <mnedel@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), gettext
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://shutter-project.org/
+Vcs-Git: https://github.com/mnedel/shutter.git
+Vcs-Browser: https://github.com/mnedel/shutter
+
+Package: shutter
+Architecture: all
+Depends: gir1.2-ayatanaappindicator3-0.1,
+         gir1.2-gtk-3.0,
+         gir1.2-wnck-3.0,
+         imagemagick,
+         libcarp-always-perl,
+         libfile-basedir-perl,
+         libfile-copy-recursive-perl,
+         libfile-which-perl,
+         libglib-object-introspection-perl,
+         libglib-perl,
+         libgoocanvas2-cairotypes-perl,
+         libgoocanvas2-perl,
+         libgtk3-imageview-perl (>= 10),
+         libgtk3-perl,
+         libhttp-message-perl,
+         libimage-exiftool-perl,
+         libimage-magick-perl,
+         libjson-maybexs-perl,
+         libjson-perl,
+         liblocale-gettext-perl,
+         liblwp-protocol-https-perl,
+         libmoo-perl,
+         libnet-dbus-perl,
+         libnet-oauth-perl,
+         libnumber-bytes-human-perl,
+         libpango-perl,
+         libpath-class-perl,
+         libproc-processtable-perl,
+         libproc-simple-perl,
+         libreadonly-perl,
+         librsvg2-common,
+         libsort-naturally-perl,
+         libwww-mechanize-perl,
+         libwww-perl,
+         libx11-protocol-other-perl,
+         libx11-protocol-perl,
+         libxml-simple-perl,
+         procps,
+         xdg-utils,
+         ${misc:Depends},
+         ${perl:Depends}
+Recommends: libavif-gdk-pixbuf,
+            xdg-desktop-portal,
+            xdg-desktop-portal-gnome | xdg-desktop-portal-backend
+Suggests: nautilus-sendto
+Description: feature-rich screenshot program
+ Shutter is a feature-rich screenshot program. You can take a screenshot of
+ a specific area, window, your whole screen, or even of a website - apply
+ different effects to it, draw on it to highlight points, and then upload
+ to an image hosting site, all within one window.
+ .
+ This build targets Ubuntu 26.04: on Wayland sessions screenshots are taken
+ through xdg-desktop-portal, on X11 sessions the classic capture modes are
+ used.

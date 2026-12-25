@@ -1,0 +1,32 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: shutter
+Upstream-Contact: https://shutter-project.org/contact/
+Source: https://github.com/shutter-project/shutter
+
+Files: *
+Copyright: 2008-2013 Mario Kemper <mario.kemper@gmail.com>
+           2020-2021 Google LLC, contributed by Alexey Sokolov <sokolov@google.com>
+           2021-2026 The Shutter Team
+License: GPL-3+
+
+Files: share/shutter/resources/icons/drawing_tool/cursor/*
+Copyright: Inkscape authors
+License: GPL-2+
+
+License: GPL-3+
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the Free
+ Software Foundation; either version 3 of the License, or (at your option)
+ any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the Free
+ Software Foundation; either version 2 of the License, or (at your option)
+ any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".

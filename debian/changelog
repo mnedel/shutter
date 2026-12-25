@@ -1,0 +1,16 @@
+shutter (0.99.7+wayland1-1~ubuntu26.04) resolute; urgency=medium
+
+  * Port to Ubuntu 26.04 (GNOME 50, Wayland only session):
+    - Register Shutter's application id with xdg-desktop-portal and ask for
+      the screenshot permission while the main window is focused.
+    - Fall back to the desktop's interactive screenshot UI whenever a
+      non-interactive portal request is refused; never wait forever for an
+      unanswered request.
+    - Handle a cancelled portal request as "aborted by user".
+    - Honour the capture delay on Wayland.
+    - Detect Wayland sessions that do not set XDG_SESSION_TYPE.
+  * Fix application icons of snap packages in the "Open with" lists.
+  * Use ImageMagick 7's magick command when available.
+  * Compile translations with python3-babel if gettext is not installed.
+
+ -- mnedel <mnedel@users.noreply.github.com>  Fri, 25 Dec 2026 21:00:00 +0100

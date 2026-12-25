@@ -1,4 +1,7 @@
 prefix = /usr/local
+DESTDIR =
+
+.PHONY: all clean install uninstall deb
 
 all:
 	./po2mo.sh
@@ -8,10 +11,13 @@ clean:
 		rm -r $(srcdir)share/locale; \
 	fi
 install: all
-	install -Dm644 $(srcdir)COPYING $(prefix)/share/doc/shutter/COPYING
-	install -Dm644 $(srcdir)README $(prefix)/share/doc/shutter/README
-	install -Dm755 $(srcdir)bin/shutter $(prefix)/bin/shutter
-	cp -r $(srcdir)share/ $(prefix)/
+	install -Dm644 $(srcdir)COPYING $(DESTDIR)$(prefix)/share/doc/shutter/COPYING
+	install -Dm644 $(srcdir)README $(DESTDIR)$(prefix)/share/doc/shutter/README
+	install -Dm755 $(srcdir)bin/shutter $(DESTDIR)$(prefix)/bin/shutter
+	cp -r $(srcdir)share/ $(DESTDIR)$(prefix)/
+
+deb:
+	./build-deb.sh
 
 uninstall:
 	rm $(prefix)/bin/shutter

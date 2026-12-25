@@ -25,6 +25,7 @@
 # Native Gtk3::IconSize doesn't work for some reason
 # FIXME This package should be cleaned up when fixing DrawingTool
 package Gtk3::IconSize;
+no warnings 'redefine';
 sub lookup {
 	my $self = shift;
 	my $size = shift;

@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/shutter prefix=/usr
+	# sources of the translations and a second copy of the licence are not needed
+	rm -rf debian/shutter/usr/share/shutter/resources/po
+	rm -f debian/shutter/usr/share/doc/shutter/COPYING
+
+override_dh_auto_test:

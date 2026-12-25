@@ -1,1 +1,4 @@
 .vscode
+/share/locale/
+/build/
+/*.deb

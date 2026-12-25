@@ -1,3 +1,25 @@
+shutter (unreleased)
+
+Ubuntu 26.04 / Wayland:
+
+* Screenshots work again on desktops that only show the screenshot permission dialog for the focused application (GNOME 49 and later): Shutter registers its application id with xdg-desktop-portal, asks for the permission while its window is still visible and falls back to the desktop's own screenshot tool if it is not allowed to capture silently
+* A request the portal never answers no longer blocks Shutter forever
+* Cancelling the desktop's screenshot tool is handled as "aborted by user" instead of an error
+* The capture delay is honoured on Wayland
+* Wayland sessions are detected even if XDG_SESSION_TYPE is not set
+
+Bug fixes:
+
+* Icons of applications that use an icon file instead of a themed icon (e.g. snaps) were missing in the "Open with" lists
+* Use the magick command of ImageMagick 7 if available
+
+Packaging:
+
+* Added Debian/Ubuntu packaging (debian/, build-deb.sh, "make deb")
+* Translations can be compiled with python3-babel if gettext is not installed
+* The Makefile supports DESTDIR
+
+
 shutter (0.99.7)
 
 Bug fixes:
