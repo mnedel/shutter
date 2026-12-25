@@ -12,6 +12,7 @@ Bug fixes:
 
 * Icons of applications that use an icon file instead of a themed icon (e.g. snaps) were missing in the "Open with" lists
 * Use the magick command of ImageMagick 7 if available
+* GLib-GObject-CRITICAL about an invalid 'zoom' value after taking a screenshot while the main window is hidden
 
 Packaging:
 

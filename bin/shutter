@@ -4640,6 +4640,25 @@ sub STARTUP {
 		return TRUE;
 	}
 
+	#Fit the image to its view.
+	#While the view has no size yet (e.g. the main window is hidden during
+	#a capture) only the fitting mode is stored: Gtk3::ImageView would
+	#calculate a zoom level below its minimum from the 1x1 allocation
+	#(GLib-GObject-CRITICAL) and fits the image anyway once it gets its size.
+	sub fct_image_set_fitting {
+		my $image = shift;
+
+		my $allocation = $image->get_allocation;
+		if ($image->get_mapped && $allocation->{width} > 1 && $allocation->{height} > 1) {
+			$image->set_fitting(TRUE);
+		} else {
+			$image->set('zoom-to-fit-limit', 1);
+			$image->set('zoom-to-fit',       TRUE);
+		}
+
+		return TRUE;
+	}
+
 	sub fct_create_tab {
 		my ($key, $is_all) = @_;
 
@@ -4652,7 +4671,7 @@ sub STARTUP {
 			#Gtk2::ImageView - empty at first
 			$session_screens{$key}->{'image'} = Gtk3::ImageView->new();
 			#$session_screens{$key}->{'image'}->set_show_frame(FALSE);
-			$session_screens{$key}->{'image'}->set_fitting(TRUE);
+			fct_image_set_fitting($session_screens{$key}->{'image'});
 			$session_screens{$key}->{'image'}->get_style_context->add_provider($css_provider_alpha, 0);
 			$session_screens{$key}->{'image'}->set('zoom-step', 1.2);
 
@@ -5863,7 +5882,7 @@ sub STARTUP {
 			#save pixbuf to tempfile and integrate it
 			if ($sp->save_pixbuf_to_file($image, $tmpfilename, $filetype_value)) {
 				my $new_key = fct_integrate_screenshot_in_notebook(Glib::IO::File::new_for_path($tmpfilename), $image);
-				$session_screens{$new_key}->{'image'}->set_fitting(TRUE);
+				fct_image_set_fitting($session_screens{$new_key}->{'image'});
 			}
 
 		} else {
@@ -6966,7 +6985,7 @@ sub STARTUP {
 					$new_key_screenshot_thumbnail = fct_integrate_screenshot_in_notebook(Glib::IO::File::new_for_path($screenshot_thumbnail_name), $screenshot_thumbnail)
 						if $thumbnail_active->get_active;
 
-					$session_screens{$new_key_screenshot}->{'image'}->set_fitting(TRUE);
+					fct_image_set_fitting($session_screens{$new_key_screenshot}->{'image'});
 				}
 			}
 
@@ -11351,7 +11370,7 @@ sub STARTUP {
 	sub fct_zoom_best {
 		my $key = fct_get_current_file();
 		if ($key) {
-			$session_screens{$key}->{'image'}->set_fitting(TRUE);
+			fct_image_set_fitting($session_screens{$key}->{'image'});
 		}
 	}
 
